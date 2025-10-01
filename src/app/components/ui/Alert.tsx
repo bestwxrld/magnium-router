@@ -1,22 +1,30 @@
-import { HTMLAttributes } from 'react';
-import { twMerge } from 'tailwind-merge';
+import { HTMLAttributes } from 'react'
+import { twMerge } from 'tailwind-merge'
 
-type Variant = 'info' | 'success' | 'warning' | 'error';
+type Variant = 'info' | 'success' | 'warning' | 'error'
 
 interface AlertProps extends HTMLAttributes<HTMLDivElement> {
-  variant?: Variant;
+  variant?: Variant
 }
 
 const CLASSES: Record<Variant, string> = {
-  info: 'bg-blue-50 text-blue-900 border-blue-200',
-  success: 'bg-green-50 text-green-900 border-green-200',
-  warning: 'bg-yellow-50 text-yellow-900 border-yellow-200',
-  error: 'bg-red-50 text-red-900 border-red-200',
-};
+  info: 'bg-[color:var(--info-bg)] text-[color:var(--info-fg)] border-[color:var(--info-border)]',
+  success: 'bg-[color:var(--success-bg)] text-[color:var(--success-fg)] border-[color:var(--success-border)]',
+  warning: 'bg-[color:var(--warning-bg)] text-[color:var(--warning-fg)] border-[color:var(--warning-border)]',
+  error: 'bg-[color:var(--error-bg)] text-[color:var(--error-fg)] border-[color:var(--error-border)]',
+}
 
 export function Alert({ className, variant = 'info', ...rest }: AlertProps) {
-  const classes = CLASSES[variant];
+  const classes = CLASSES[variant]
   return (
-    <div className={twMerge('rounded-xl border px-4 py-3 text-sm', classes, className)} {...rest} />
-  );
+    <div
+      role="alert"
+      className={twMerge(
+        'rounded-xl border px-4 py-3 text-sm transition-colors duration-300',
+        classes,
+        className
+      )}
+      {...rest}
+    />
+  )
 }

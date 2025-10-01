@@ -10,9 +10,10 @@ interface TabsProps {
   defaultId: string
   onChange?: (id: string) => void
   animated?: boolean
+  className?: string
 }
 
-export function Tabs({ tabs, defaultId, onChange, animated }: TabsProps) {
+export function Tabs({ tabs, defaultId, onChange, animated, className }: TabsProps) {
   const [active, setActive] = useState(defaultId)
   const activeRef = useRef<HTMLDivElement | null>(null)
   const indicatorRef = useRef<HTMLDivElement | null>(null)
@@ -38,7 +39,7 @@ export function Tabs({ tabs, defaultId, onChange, animated }: TabsProps) {
   }, [])
 
   return (
-    <div className="relative border-b border-black/10">
+    <div className={twMerge('relative border-b border-base transition-colors', className)}>
       <div className="flex gap-6 relative">
         {tabs.map(t => (
           <div
@@ -46,7 +47,9 @@ export function Tabs({ tabs, defaultId, onChange, animated }: TabsProps) {
             ref={t.id === active ? activeRef : null}
             className={twMerge(
               'relative pb-2 text-sm font-medium transition-colors cursor-pointer',
-              active === t.id ? 'text-brand' : 'text-[--color-foreground]/70 hover:text-brand'
+              active === t.id
+                ? 'text-brand'
+                : 'text-[color:var(--foreground)]/70 hover:text-brand'
             )}
             onClick={() => {
               setActive(t.id)
@@ -55,11 +58,12 @@ export function Tabs({ tabs, defaultId, onChange, animated }: TabsProps) {
           >
             {t.label}
             {!animated && active === t.id && (
-              <div className="absolute bottom-0 left-0 h-0.5 w-full bg-brand" />
+              <div className="absolute bottom-0 left-0 h-0.5 w-full bg-brand transition-colors" />
             )}
           </div>
         ))}
       </div>
+
       {animated && (
         <div
           ref={indicatorRef}

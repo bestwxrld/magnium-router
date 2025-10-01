@@ -7,3 +7,4 @@ export * from './Alert';
 export * from './notify';
 export * from './Accordion'
 export * from './AccordionRow'
+export * from './PageArcTransition'

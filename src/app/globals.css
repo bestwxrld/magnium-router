@@ -1,40 +1,172 @@
 @import "tailwindcss";
 
+/* Светлая тема по умолчанию */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #ffffff;       /* фон карточек / элементов */
+  --foreground: #171717;       /* основной текст */
 
-  --brand: #3d5bf1;          
+  --brand: #3d5bf1;
   --brand-foreground: #ffffff;
-  --ink: #201155;            
-  --surface-muted: #D9D9D9;  
+  --ink: #201155;
+  --surface-muted: #D9D9D9;
   --border: #e5e7eb;
-}
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  /* Карточки (светлая тема) */
+  --card-bg: #ffffff;
+  --card-fg: #171717;
+  --card-border: rgba(0, 0, 0, 0.05);
 
-  --color-brand: var(--brand);
-  --color-ink: var(--ink);
-  --color-surface: var(--surface-muted);
-  --color-border: var(--border);
+  --input-bg: #ffffff;
+  --input-fg: #171717;
+  --input-border: rgba(0,0,0,0.2);
+  --input-placeholder: rgba(0,0,0,0.4);
+
+  /* Кнопки (светлая тема) */
+  --btn-solid-bg: var(--brand);
+  --btn-solid-fg: #ffffff;
+ 
+  --btn-outline-bg: transparent;
+  --btn-outline-fg: var(--brand);
+  --btn-outline-border: var(--brand);
+ 
+  --btn-ghost-bg: transparent;
+  --btn-ghost-fg: var(--brand);
+
+  /* Badge tokens - светлая тема */
+  --badge-bg: #f1f5f9;       /* slate-100 */
+  --badge-fg: #1e293b;       /* slate-800 */
+  --badge-border: #cbd5e1;   /* slate-300 */
+
+  --info-bg:     #eef2ff; /* индиго-50 */
+  --info-fg:     #3730a3; /* индиго-800 */
+  --info-border: #c7d2fe; /* индиго-200 */
+
+  --success-bg:     #ecfdf5; /* эмералд-50 */
+  --success-fg:     #065f46; /* зелёный-800 */
+  --success-border: #a7f3d0; /* эмералд-200 */
+
+  --warning-bg:     #fffbeb; /* янтарный-50 */
+  --warning-fg:     #92400e; /* янтарный-800 */
+  --warning-border: #fde68a; /* янтарный-200 */
+
+  --error-bg:     #fef2f2; /* красный-50 */
+  --error-fg:     #991b1b; /* красный-800 */
+  --error-border: #fecaca; /* красный-200 */
+
+  --page-background: #f8fafc; 
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root { --background: #0a0a0a; --foreground: #ededed; }
+/* Тёмная тема при ручном переключении (data-theme) */
+:root[data-theme="dark"] {
+  --background: #1c1c1c;       /* фон карточек */
+  --foreground: #ededed;       /* текст */
+  --page-background: #0a0a0a;
+  --info-bg:     #1e1f2b; /* тёмный индиго-950≈ */
+  --info-fg:     #c7d2fe; /* индиго-200 */
+  --info-border: #3f3f46; /* neutral-700 */
+
+  /* Badge tokens - тёмная тема */
+  --badge-bg: #1e293b;       /* slate-800 */
+  --badge-fg: #f1f5f9;       /* slate-100 */
+  --badge-border: #334155;   /* slate-700 */
+
+  --input-bg: #1c1c1c;
+  --input-fg: #ededed;
+  --input-border: rgba(255,255,255,0.2);
+  --input-placeholder: rgba(255,255,255,0.4);
+
+  /* Кнопки (тёмная тема) */
+  --btn-solid-bg: var(--brand);
+  --btn-solid-fg: #ffffff;
+
+  --btn-outline-bg: transparent;
+  --btn-outline-fg: var(--brand);
+  --btn-outline-border: var(--brand);
+
+  /* Карточки (тёмная тема) */
+  --card-bg: #1c1c1c;
+  --card-fg: #ededed;
+  --card-border: rgba(255, 255, 255, 0.1);
+
+  --btn-ghost-bg: transparent;
+  --btn-ghost-fg: var(--brand);
+
+  --success-bg:     #0f211b; /* тёмный эмералд-950≈ */
+  --success-fg:     #bbf7d0; /* эмералд-200 */
+  --success-border: #2a3a34; /* тонкая тёмная кайма */
+
+  --warning-bg:     #2a2012; /* тёмный янтарный-950≈ */
+  --warning-fg:     #fde68a; /* янтарный-200 */
+  --warning-border: #3a2e1d;
+
+  --error-bg:     #2a1717; /* тёмный красный-950≈ */
+  --error-fg:     #fecaca; /* красный-200 */
+  --error-border: #3f1f1f;  /* ровный чёрный/тёмно-серый фон страницы */
 }
 
-.text-brand   { color: var(--color-brand); }
-.bg-brand     { background-color: var(--color-brand); }
-.border-brand { border-color: var(--color-brand); }
+/* Fallback на системную тему (если data-theme не задан) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --background: #1c1c1c;
+    --foreground: #ededed;
+    --page-background: #0f172a;
+    --info-bg:     #1e1f2b;
+    --info-fg:     #c7d2fe;
+    --info-border: #3f3f46;
 
-.text-ink     { color: var(--color-ink); }
-.bg-surface   { background-color: var(--color-surface); }
-.border-base  { border-color: var(--color-border); }
+    --btn-solid-bg: var(--brand);
+    --btn-solid-fg: #ffffff;
 
-.no-scrollbar::-webkit-scrollbar, .scrollbar-hide::-webkit-scrollbar { display: none; }
+    --btn-outline-bg: transparent;
+    --btn-outline-fg: var(--brand);
+    --btn-outline-border: var(--brand);
+
+    --btn-ghost-bg: transparent;
+    --btn-ghost-fg: var(--brand);
+
+    --badge-bg: #1e293b;
+    --badge-fg: #f1f5f9;
+    --badge-border: #334155;
+
+    --input-bg: #1c1c1c;
+    --input-fg: #ededed;
+    --input-border: rgba(255,255,255,0.2);
+    --input-placeholder: rgba(255,255,255,0.4);
+
+    --success-bg:     #0f211b;
+    --success-fg:     #bbf7d0;
+    --success-border: #2a3a34;
+
+    --card-bg: #1c1c1c;
+    --card-fg: #ededed;
+    --card-border: rgba(255, 255, 255, 0.1);
+
+    --warning-bg:     #2a2012;
+    --warning-fg:     #fde68a;
+    --warning-border: #3a2e1d;
+
+    --error-bg:     #2a1717;
+    --error-fg:     #fecaca;
+    --error-border: #3f1f1f;
+  }
+}
+
+/* Утилиты на токенах */
+.text-brand   { color: var(--brand); }
+.bg-brand     { background-color: var(--brand); }
+.border-brand { border-color: var(--brand); }
+
+.text-ink     { color: var(--ink); }
+.bg-surface   { background-color: var(--surface-muted); }
+.border-base  { border-color: var(--border); }
+
+/* Скрытие скроллбаров */
+.no-scrollbar::-webkit-scrollbar, 
+.scrollbar-hide::-webkit-scrollbar { display: none; }
 .no-scrollbar, .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+html, body { height: 100%; }
+html[data-theme="dark"] { color-scheme: dark; }
