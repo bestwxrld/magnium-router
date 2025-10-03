@@ -38,7 +38,7 @@ export default function LoginPage() {
     return true
   }, [method, password, pin])
 
-  // Простейшая валидация регистрации (без реального бэкенда)
+  // Простейшая валидация регистрации 
   const isValidEmail = (v: string) => /\S+@\S+\.\S+/.test(v)
   const isRegisterDisabled = useMemo(() => {
     return !isValidEmail(regEmail) || regPassword.length < 6 || regPassword !== regConfirm
@@ -48,15 +48,16 @@ export default function LoginPage() {
     document.cookie = `session=stub; Path=/; Max-Age=${60 * 60 * 24}; SameSite=Lax`
   }
 
-  const goTypography = () => {
+  // после завершения анимации уходим на ГЛАВНУЮ
+  const goHome = () => {
     sessionStorage.setItem('arc-exit', '1')
-    router.replace('/typography')
+    router.replace('/')
   }
 
   const startTransitionAndGo = () => {
     setLoading(true)
     setDemoSession()
-    setOverlay(true) // запускаем дугу
+    setOverlay(true)
   }
 
   const handleLoginSubmit = (e: React.FormEvent) => {
@@ -83,10 +84,9 @@ export default function LoginPage() {
 
   return (
     <>
-      {/* АНИМАЦИЮ НЕ ТРОГАЛ */}
       <PageArcTransition
         active={overlay}
-        onComplete={goTypography}
+        onComplete={goHome}
         variant="grow"
         title="Добро пожаловать"
       />

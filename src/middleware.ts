@@ -9,17 +9,17 @@ export function middleware(request: NextRequest) {
   const session = request.cookies.get(SESSION_COOKIE)?.value
   const isPublic = PUBLIC_ROUTES.has(pathname)
 
-  if (session && pathname === '/') {
-    const url = new URL('/typography', request.url)
-    return NextResponse.redirect(url)
+  // 🔧 Больше НЕ редиректим с '/' на '/typography'
+  // Если пользователь уже залогинен и идёт на /login — отправим на главную
+  if (session && pathname === '/login') {
+    return NextResponse.redirect(new URL('/', request.url))
   }
 
+  // Гость пытается зайти на приватный маршрут — отправляем на /login
   if (!session && !isPublic) {
     const url = new URL('/login', request.url)
-
     const redirectTo = pathname + (search || '')
     url.searchParams.set('redirect', redirectTo)
-
     return NextResponse.redirect(url)
   }
 

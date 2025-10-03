@@ -35,13 +35,11 @@ export default function PageArcTransition({
   const easeOutSoft = [0.16, 1, 0.3, 1] as const
   const seconds = durationMs / 1000
 
-  // clip-path для дуги
   const clipGrowInitial = 'circle(0% at 50% 100%)'
   const clipGrowAnimate = 'circle(160% at 50% 100%)'
   const clipSlideArcInit = 'circle(160% at 50% 100%)'
   const clipSlideArcLeave = 'circle(0% at 50% -20%)'
 
-  // Анимация заголовка (внутри клип-слоя)
   const titleInitial =
     variant === 'grow' ? { opacity: 0, y: 40 } : { opacity: 1, y: 0 }
   const titleAnimate =
@@ -59,7 +57,6 @@ export default function PageArcTransition({
           className="fixed inset-0 z-[100000] pointer-events-none flex items-center justify-center"
           style={{ background: 'transparent' }}
         >
-          {/* Варианты с дугой (clip-path) */}
           {(variant === 'grow' || variant === 'slideUpArc') && (
             <motion.div
               className="absolute inset-0 flex items-center justify-center"
@@ -80,7 +77,6 @@ export default function PageArcTransition({
               }
               transition={{ duration: seconds, ease }}
             >
-              {/* Синяя дуга — фон клипнутого контейнера */}
               <div className="absolute inset-0" style={{ backgroundColor: 'var(--brand)' }} />
               {showTitle && (
                 <motion.h1
@@ -95,7 +91,6 @@ export default function PageArcTransition({
             </motion.div>
           )}
 
-          {/* Плоский сдвиг (на случай, если нужен) */}
           {variant === 'slideUp' && (
             <motion.div
               className="absolute inset-0 flex items-center justify-center"
