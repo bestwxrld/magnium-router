@@ -10,23 +10,18 @@ interface LayoutShellProps {
   children: React.ReactNode
 }
 
-/** Ширина сайдбара в развёрнутом виде (десктоп) */
 export const SIDEBAR_WIDTH_PX = 280
-/** Ширина сайдбара в свернутом виде (десктоп) */
 export const SIDEBAR_COLLAPSED_PX = 72
 
 export default function LayoutShell({ sidebarItems, children }: LayoutShellProps) {
   const pathname = usePathname()
   const activeHref = useMemo(() => pathname || '/', [pathname])
 
-  // состояние: свернут ли сайдбар (десктоп)
   const [collapsed, setCollapsed] = useState(false)
-  // состояние: открыт ли мобильный сайдбар (оверлей)
   const [mobileOpen, setMobileOpen] = useState(false)
 
   return (
     <div className="relative min-h-dvh bg-[var(--page-background)] text-[var(--foreground)]">
-      {/* Мобильный хедер */}
       <header className="lg:hidden sticky top-0 z-40 border-b border-base bg-[color:var(--card-bg)]/95 backdrop-blur">
         <div className="flex items-center justify-between px-4 py-3">
           <button
@@ -42,7 +37,6 @@ export default function LayoutShell({ sidebarItems, children }: LayoutShellProps
         </div>
       </header>
 
-      {/* Мобильный оверлей + выезжающий сайдбар */}
       <div
         className={`lg:hidden fixed inset-0 z-40 transition-opacity ${mobileOpen ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
         onClick={() => setMobileOpen(false)}
@@ -62,10 +56,11 @@ export default function LayoutShell({ sidebarItems, children }: LayoutShellProps
         />
       </aside>
 
-      {/* Десктопная раскладка */}
       <div className="hidden lg:block">
-        <div className="fixed inset-y-0 left-0 z-30"
-          style={{ width: collapsed ? SIDEBAR_COLLAPSED_PX : SIDEBAR_WIDTH_PX }}>
+        <div
+          className="fixed inset-y-0 left-0 z-30"
+          style={{ width: collapsed ? SIDEBAR_COLLAPSED_PX : SIDEBAR_WIDTH_PX }}
+        >
           <Sidebar
             items={sidebarItems}
             activeHref={activeHref}
@@ -75,17 +70,12 @@ export default function LayoutShell({ sidebarItems, children }: LayoutShellProps
         </div>
         <main
           className="min-h-dvh transition-all"
-          style={{
-            marginLeft: (collapsed ? SIDEBAR_COLLAPSED_PX : SIDEBAR_WIDTH_PX),
-          }}
+          style={{ marginLeft: collapsed ? SIDEBAR_COLLAPSED_PX : SIDEBAR_WIDTH_PX }}
         >
-          <div className="px-4 md:px-6 py-6">
-            {children}
-          </div>
+          <div className="px-4 md:px-6 py-6">{children}</div>
         </main>
       </div>
 
-      {/* Контент на мобильных — под шапкой, без отступа на сайдбар */}
       <div className="lg:hidden">
         <main className="px-4 md:px-6 py-6">{children}</main>
       </div>
