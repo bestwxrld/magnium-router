@@ -174,7 +174,7 @@ export default function NetworkDevicesPage() {
 
   return (
     <LayoutShell sidebarItems={sidebarItems}>
-      {/* Включите это, когда будет готов API:
+      {/* включить когда будет апи
       <DevicesApiLoader
         onData={(arr: DeviceDTO[]) => {
           setData(arr.map(toDevice))
